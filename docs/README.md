@@ -1,9 +1,9 @@
-# Prismic + Next.js Blog Starter
+# Prismic + Next.js 博客启动器
 
-This page covers how to use **Prismic + Next.js Blog Starter** with Prismic.
+本页面介绍如何将 **Prismic + Next.js 博客启动器** 与 Prismic 一起使用。
 
-- **Demo**: [Open live demo][live-demo]
-- **Learn more about Prismic and Next.js**: [Prismic Next.js Documentation][prismic-docs]
+- **演示**: [打开在线演示][live-demo]
+- **了解更多关于 Prismic 和 Next.js**: [Prismic Next.js 文档][prismic-docs]
 
 &nbsp;
 
@@ -11,9 +11,9 @@ This page covers how to use **Prismic + Next.js Blog Starter** with Prismic.
 
 &nbsp;
 
-## 🚀 Quick Start
+## 🚀 快速开始
 
-To start a new project using this starter, run the following commands in your terminal:
+要使用此启动器开始新项目，请在终端中运行以下命令：
 
 ```sh
 npx degit prismicio-community/nextjs-starter-prismic-blog your-project-name
@@ -21,103 +21,103 @@ cd your-project-name
 npx @slicemachine/init
 ```
 
-The commands will do the following:
+这些命令将执行以下操作：
 
-1. Start a new Next.js project using this starter.
-2. Ask you to log in to Prismic or [create an account][prismic-sign-up].
-3. Create a new Prismic content repository with sample content.
+1. 使用此启动器启动新的 Next.js 项目。
+2. 要求您登录 Prismic 或[创建账户][prismic-sign-up]。
+3. 创建带有示例内容的新 Prismic 内容存储库。
 
-When you're ready to start your project, run the following command:
+当您准备好启动项目时，运行以下命令：
 
 ```sh
 npm run dev
 ```
 
-To learn more about working with Prismic, [**see the Prismic docs**](https://prismic.io/docs/technologies/nextjs).
+要了解更多关于使用 Prismic 的信息，请[**查看 Prismic 文档**](https://prismic.io/docs/technologies/nextjs)。
 
-## Using and customizing your project
+## 使用和自定义您的项目
 
-To get started after creating your new project, go to [prismic.io/dashboard](https://prismic.io/dashboard), click on the repository for this website, and start editing.
+创建新项目后，请访问 [prismic.io/dashboard](https://prismic.io/dashboard)，点击此网站的存储库，然后开始编辑。
 
-### Write an article
+### 撰写文章
 
-To create a new article, click on the green pencil icon in the top-right corner of the screen, then select **Article**. After adding some content, click **Save** and then **Publish**.
+要创建新文章，请点击屏幕右上角的绿色铅笔图标，然后选择**文章**。添加一些内容后，点击**保存**，然后**发布**。
 
-Your article will appear in the homepage feed.
+您的文章将出现在首页动态中。
 
-### Create a page
+### 创建页面
 
-To create a page, click on the green pencil icon, then select **Page**.
+要创建页面，请点击绿色铅笔图标，然后选择**页面**。
 
-Your new page will be accessible by its URL, but it won't appear on the website automatically. To let users discover it, add it to the navigation.
+您的新页面可以通过其 URL 访问，但它不会自动出现在网站上。要让用户发现它，请将其添加到导航中。
 
-### Update the navigation
+### 更新导航
 
-To add a page to your navigation menu, go to the document list and open the **Navigation** document. In the **Links** group, click **Add a new element in Links**. Select the page to add and fill in a label.
+要将页面添加到导航菜单中，请转到文档列表并打开**导航**文档。在**链接**组中，点击**在链接中添加新元素**。选择要添加的页面并填写标签。
 
-### Preview documents
+### 预览文档
 
-In your repository, go to _Settings > Previews_. Under _Create a New Preview_, fill in the three fields:
+在您的存储库中，转到_设置 > 预览_。在_创建新预览_下，填写三个字段：
 
-- a name (like **Development** or **Production**)
-- the domain where your app is running (like <http://localhost:3000> or <https://www.yoursite.com>)
-- `/api/preview` for the Link Resolver
+- 名称（如**开发**或**生产**）
+- 您的应用运行的域名（如 <http://localhost:3000> 或 <https://www.yoursite.com>）
+- 链接解析器的 `/api/preview`
 
-Now, go to a draft document and click the eye icon in the top-right corner.
+现在，转到草稿文档并点击右上角的眼睛图标。
 
-To learn more about how to configure previews, read [Preview Drafts in Next.js](https://prismic.io/docs/technologies/preview-content-nextjs) in the Prismic documentation.
+要了解如何配置预览的更多信息，请阅读 Prismic 文档中的[在 Next.js 中预览草稿](https://prismic.io/docs/technologies/preview-content-nextjs)。
 
-### Customize this blog
+### 自定义此博客
 
-This website is preconfigured with Prismic. It has three Prismic packages installed:
+此网站已预配置 Prismic。它安装了三个 Prismic 包：
 
-- `@prismicio/client` provides helpers for fetching content from Prismic
-- `@prismicio/react` provides React components for rendering content from Prismic
-- `@prismicio/next` provides a wrapper component to configure Prismic previews
+- `@prismicio/client` 提供从 Prismic 获取内容的辅助函数
+- `@prismicio/react` 提供用于渲染 Prismic 内容的 React 组件
+- `@prismicio/next` 提供用于配置 Prismic 预览的包装组件
 
-These packages are already integrated and employed in this app. Take a look at the code to see how they're used.
+这些包已在此应用中集成和使用。查看代码以了解它们的使用方式。
 
-### Edit the code
+### 编辑代码
 
-There are two steps to rendering content from Prismic in your Next.js project:
+在 Next.js 项目中从 Prismic 渲染内容有两个步骤：
 
-1. Fetch content from the Prismic API using `@prismicio/client`.
-2. Template the content using components from `@prismicio/react`.
+1. 使用 `@prismicio/client` 从 Prismic API 获取内容。
+2. 使用 `@prismicio/react` 的组件模板化内容。
 
-Here are some of the files in your project that you can edit:
+以下是您可以编辑的项目中的一些文件：
 
-- `prismicio.js` - This file includes configuration for `@prismicio/client` and exports useful API helpers.
-- `app/\_layout.js` - This is your layout component, which includes configuration for `@prismicio/react` and `@prismicio/next`.
-- `app/page.js` - This is the app homepage. It queries and renders a page document with the UID (unique identifier) "home" from the Prismic API.
-- `app/[uid]/page.js` - This is the page component, which queries and renders a page document from your Prismic repository based on the UID.
-- `app/api/contact/route.js` - This is the API endpoint for your contact form. To use the contact form, send a POST request to a back end from this endpoint.
-- `app/api/sign-up/route.js` - This is the API endpoint for your newsletter form. To allow signups, send a POST request to a newsletter service like Mailchimp.
-- `slices/\*/index.js` - Each Slice in your project has an index.js file that renders the Slice component. Edit this file to customize your Slices.
+- `prismicio.js` - 此文件包含 `@prismicio/client` 的配置并导出有用的 API 辅助函数。
+- `app/\_layout.js` - 这是您的布局组件，包含 `@prismicio/react` 和 `@prismicio/next` 的配置。
+- `app/page.js` - 这是应用首页。它查询并渲染来自 Prismic API 的 UID（唯一标识符）为"home"的页面文档。
+- `app/[uid]/page.js` - 这是页面组件，根据 UID 从您的 Prismic 存储库查询并渲染页面文档。
+- `app/api/contact/route.js` - 这是您的联系表单的 API 端点。要使用联系表单，请从此端点向后端发送 POST 请求。
+- `app/api/sign-up/route.js` - 这是您的新闻通讯表单的 API 端点。要允许注册，请向 Mailchimp 等新闻通讯服务发送 POST 请求。
+- `slices/\*/index.js` - 您项目中的每个 Slice 都有一个 index.js 文件来渲染 Slice 组件。编辑此文件以自定义您的 Slices。
 
-These are important files that you should leave as-is:
+这些是您应该保持原样的重要文件：
 
-- `app/api/exit-preview/route.js` - Do not edit or delete this file. This is the API endpoint to close a Prismic preview session.
-- `app/api/preview/route.js` - Do not edit or delete this file. This is the API endpoint to launch a Prismic preview session.
-- `app/slice-simulator/page.js` - Do not edit or delete this file. This file simulates your Slice components in development.
-- `slices/` - This directory contains Slice components, which are generated programmatically by Slice Machine. To customize a Slice template, you can edit the Slice's index.js file. To add Slices, delete Slices, or edit Slice models, use Slice Machine (more info below).
+- `app/api/exit-preview/route.js` - 请勿编辑或删除此文件。这是关闭 Prismic 预览会话的 API 端点。
+- `app/api/preview/route.js` - 请勿编辑或删除此文件。这是启动 Prismic 预览会话的 API 端点。
+- `app/slice-simulator/page.js` - 请勿编辑或删除此文件。此文件在开发中模拟您的 Slice 组件。
+- `slices/` - 此目录包含 Slice 组件，由 Slice Machine 程序化生成。要自定义 Slice 模板，您可以编辑 Slice 的 index.js 文件。要添加、删除 Slices 或编辑 Slice 模型，请使用 Slice Machine（更多信息见下文）。
 
-Learn more about how to edit your components with [Fetch Data in Next.js](https://prismic.io/docs/technologies/fetch-data-nextjs) and [Template Content in Next.js](https://prismic.io/docs/technologies/template-content-nextjs).
+通过[在 Next.js 中获取数据](https://prismic.io/docs/technologies/fetch-data-nextjs)和[在 Next.js 中模板化内容](https://prismic.io/docs/technologies/template-content-nextjs)了解更多关于如何编辑您的组件的信息。
 
-Styling in this project is implemented with Tailwind CSS. See the [Tailwind docs](https://tailwindcss.com/docs) for more info.
+此项目中的样式使用 Tailwind CSS 实现。更多信息请参见 [Tailwind 文档](https://tailwindcss.com/docs)。
 
-### Deploy to the web
+### 部署到网络
 
-To put your project online, see [Deploy your Next.js App](https://prismic.io/docs/technologies/deploy-nextjs).
+要将您的项目上线，请参见[部署您的 Next.js 应用](https://prismic.io/docs/technologies/deploy-nextjs)。
 
-### Edit content models with Slice Machine
+### 使用 Slice Machine 编辑内容模型
 
-This project includes an application called Slice Machine, which generates models for your Custom Types and Slices. Slice Machine stores the models locally in your codebase, so you can save and version them. It also syncs your models to Prismic. To learn how to use Slice Machine, read [Model Content in Next.js](https://prismic.io/docs/technologies/model-content-nextjs).
+此项目包含一个名为 Slice Machine 的应用程序，它为您的自定义类型和 Slices 生成模型。Slice Machine 将模型本地存储在您的代码库中，因此您可以保存和版本化它们。它还将您的模型同步到 Prismic。要了解如何使用 Slice Machine，请阅读[在 Next.js 中建模内容](https://prismic.io/docs/technologies/model-content-nextjs)。
 
-If you change or add to your Custom Types, you'll need to update your route handling to match. To learn how to do that, read [Define Paths in Next.js](https://prismic.io/docs/technologies/define-paths-nextjs).
+如果您更改或添加自定义类型，您需要更新路由处理以匹配。要了解如何操作，请阅读[在 Next.js 中定义路径](https://prismic.io/docs/technologies/define-paths-nextjs)。
 
-## Learn more
+## 了解更多
 
-For the official Prismic documentation, see [Prismic's guide for Next.js](https://prismic.io/docs/technologies/nextjs) or the [technical references for the installed Prismic packages](https://prismic.io/docs/technologies/technical-references).
+有关官方 Prismic 文档，请参见[Prismic 的 Next.js 指南](https://prismic.io/docs/technologies/nextjs)或[已安装 Prismic 包的技术参考](https://prismic.io/docs/technologies/technical-references)。
 
 [prismic]: https://prismic.io/
 [prismic-docs]: https://prismic.io/docs/technologies/nextjs

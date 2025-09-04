@@ -4,6 +4,67 @@ import type * as prismic from "@prismicio/client";
 
 type Simplify<T> = { [KeyType in keyof T]: T[KeyType] };
 
+type _123DocumentDataSlicesSlice = never;
+
+/**
+ * Content for 最近 documents
+ */
+interface _123DocumentData {
+  /**
+   * Slice Zone field in *最近*
+   *
+   * - **Field Type**: Slice Zone
+   * - **Placeholder**: *None*
+   * - **API ID Path**: 123.slices[]
+   * - **Tab**: Main
+   * - **Documentation**: https://prismic.io/docs/field#slices
+   */
+  slices: prismic.SliceZone<_123DocumentDataSlicesSlice> /**
+   * Meta Title field in *最近*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A title of the page used for social media and search engines
+   * - **API ID Path**: 123.meta_title
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */;
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *最近*
+   *
+   * - **Field Type**: Text
+   * - **Placeholder**: A brief summary of the page
+   * - **API ID Path**: 123.meta_description
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/field#key-text
+   */
+  meta_description: prismic.KeyTextField;
+
+  /**
+   * Meta Image field in *最近*
+   *
+   * - **Field Type**: Image
+   * - **Placeholder**: *None*
+   * - **API ID Path**: 123.meta_image
+   * - **Tab**: SEO & Metadata
+   * - **Documentation**: https://prismic.io/docs/field#image
+   */
+  meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * 最近 document from Prismic
+ *
+ * - **API ID**: `123`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/custom-types
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type _123Document<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<Simplify<_123DocumentData>, "123", Lang>;
+
 type ArticleDocumentDataSlicesSlice =
   | ImageSlice
   | QuoteSlice
@@ -11,14 +72,14 @@ type ArticleDocumentDataSlicesSlice =
   | ContactFormSlice;
 
 /**
- * Content for Article documents
+ * Content for 文章 documents
  */
 interface ArticleDocumentData {
   /**
-   * Title field in *Article*
+   * 标题 field in *文章*
    *
    * - **Field Type**: Title
-   * - **Placeholder**: Title of the article
+   * - **Placeholder**: 文章标题
    * - **API ID Path**: article.title
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/field#rich-text-title
@@ -26,10 +87,10 @@ interface ArticleDocumentData {
   title: prismic.TitleField;
 
   /**
-   * Publish Date field in *Article*
+   * 发布日期 field in *文章*
    *
    * - **Field Type**: Date
-   * - **Placeholder**: Date the article was published
+   * - **Placeholder**: 文章发布日期
    * - **API ID Path**: article.publishDate
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/field#date
@@ -37,7 +98,7 @@ interface ArticleDocumentData {
   publishDate: prismic.DateField;
 
   /**
-   * Featured Image field in *Article*
+   * 特色图片 field in *文章*
    *
    * - **Field Type**: Image
    * - **Placeholder**: *None*
@@ -48,7 +109,7 @@ interface ArticleDocumentData {
   featuredImage: prismic.ImageField<never>;
 
   /**
-   * Slice Zone field in *Article*
+   * 切片区域 field in *文章*
    *
    * - **Field Type**: Slice Zone
    * - **Placeholder**: *None*
@@ -56,43 +117,42 @@ interface ArticleDocumentData {
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/field#slices
    */
-  slices: prismic.SliceZone<ArticleDocumentDataSlicesSlice>
-  /**
-   * Meta Title field in *Article*
+  slices: prismic.SliceZone<ArticleDocumentDataSlicesSlice> /**
+   * 元标题 field in *文章*
    *
    * - **Field Type**: Text
-   * - **Placeholder**: A title of the page used for social media and search engines
+   * - **Placeholder**: 用于社交媒体和搜索引擎的页面标题
    * - **API ID Path**: article.meta_title
-   * - **Tab**: SEO & Metadata
+   * - **Tab**: SEO 和元数据
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */;
   meta_title: prismic.KeyTextField;
 
   /**
-   * Meta Description field in *Article*
+   * 元描述 field in *文章*
    *
    * - **Field Type**: Text
-   * - **Placeholder**: A brief summary of the page
+   * - **Placeholder**: 页面的简要摘要
    * - **API ID Path**: article.meta_description
-   * - **Tab**: SEO & Metadata
+   * - **Tab**: SEO 和元数据
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
   meta_description: prismic.KeyTextField;
 
   /**
-   * Meta Image field in *Article*
+   * 元图片 field in *文章*
    *
    * - **Field Type**: Image
    * - **Placeholder**: *None*
    * - **API ID Path**: article.meta_image
-   * - **Tab**: SEO & Metadata
+   * - **Tab**: SEO 和元数据
    * - **Documentation**: https://prismic.io/docs/field#image
    */
   meta_image: prismic.ImageField<never>;
 }
 
 /**
- * Article document from Prismic
+ * 文章 document from Prismic
  *
  * - **API ID**: `article`
  * - **Repeatable**: `true`
@@ -108,24 +168,24 @@ export type ArticleDocument<Lang extends string = string> =
   >;
 
 /**
- * Item in *Navigation → Links*
+ * Item in *导航 → 链接*
  */
 export interface NavigationDocumentDataLinksItem {
   /**
-   * Label field in *Navigation → Links*
+   * 标签 field in *导航 → 链接*
    *
    * - **Field Type**: Title
-   * - **Placeholder**: Optional - Label for the link
+   * - **Placeholder**: 可选 - 链接的标签
    * - **API ID Path**: navigation.links[].label
    * - **Documentation**: https://prismic.io/docs/field#rich-text-title
    */
   label: prismic.TitleField;
 
   /**
-   * Link field in *Navigation → Links*
+   * 链接 field in *导航 → 链接*
    *
    * - **Field Type**: Link
-   * - **Placeholder**: Link for navigation item
+   * - **Placeholder**: 导航项的链接
    * - **API ID Path**: navigation.links[].link
    * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
    */
@@ -133,14 +193,14 @@ export interface NavigationDocumentDataLinksItem {
 }
 
 /**
- * Content for Navigation documents
+ * Content for 导航 documents
  */
 interface NavigationDocumentData {
   /**
-   * Homepage Label field in *Navigation*
+   * 首页标签 field in *导航*
    *
    * - **Field Type**: Title
-   * - **Placeholder**: Label for the homepage link
+   * - **Placeholder**: 首页链接的标签
    * - **API ID Path**: navigation.homepageLabel
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/field#rich-text-title
@@ -148,7 +208,7 @@ interface NavigationDocumentData {
   homepageLabel: prismic.TitleField;
 
   /**
-   * Links field in *Navigation*
+   * 链接 field in *导航*
    *
    * - **Field Type**: Group
    * - **Placeholder**: *None*
@@ -160,7 +220,7 @@ interface NavigationDocumentData {
 }
 
 /**
- * Navigation document from Prismic
+ * 导航 document from Prismic
  *
  * - **API ID**: `navigation`
  * - **Repeatable**: `false`
@@ -182,14 +242,14 @@ type PageDocumentDataSlicesSlice =
   | ContactFormSlice;
 
 /**
- * Content for Page documents
+ * Content for 页面 documents
  */
 interface PageDocumentData {
   /**
-   * Title field in *Page*
+   * 标题 field in *页面*
    *
    * - **Field Type**: Title
-   * - **Placeholder**: Title for the page
+   * - **Placeholder**: 页面标题
    * - **API ID Path**: page.title
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/field#rich-text-title
@@ -197,7 +257,7 @@ interface PageDocumentData {
   title: prismic.TitleField;
 
   /**
-   * Slice Zone field in *Page*
+   * 切片区域 field in *页面*
    *
    * - **Field Type**: Slice Zone
    * - **Placeholder**: *None*
@@ -205,43 +265,42 @@ interface PageDocumentData {
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/field#slices
    */
-  slices: prismic.SliceZone<PageDocumentDataSlicesSlice>
-  /**
-   * Meta Title field in *Page*
+  slices: prismic.SliceZone<PageDocumentDataSlicesSlice> /**
+   * 元标题 field in *页面*
    *
    * - **Field Type**: Text
-   * - **Placeholder**: A title of the page used for social media and search engines
+   * - **Placeholder**: 用于社交媒体和搜索引擎的页面标题
    * - **API ID Path**: page.meta_title
-   * - **Tab**: SEO & Metadata
+   * - **Tab**: SEO 和元数据
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */;
   meta_title: prismic.KeyTextField;
 
   /**
-   * Meta Description field in *Page*
+   * 元描述 field in *页面*
    *
    * - **Field Type**: Text
-   * - **Placeholder**: A brief summary of the page
+   * - **Placeholder**: 页面的简要摘要
    * - **API ID Path**: page.meta_description
-   * - **Tab**: SEO & Metadata
+   * - **Tab**: SEO 和元数据
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
   meta_description: prismic.KeyTextField;
 
   /**
-   * Meta Image field in *Page*
+   * 元图片 field in *页面*
    *
    * - **Field Type**: Image
    * - **Placeholder**: *None*
    * - **API ID Path**: page.meta_image
-   * - **Tab**: SEO & Metadata
+   * - **Tab**: SEO 和元数据
    * - **Documentation**: https://prismic.io/docs/field#image
    */
   meta_image: prismic.ImageField<never>;
 }
 
 /**
- * Page document from Prismic
+ * 页面 document from Prismic
  *
  * - **API ID**: `page`
  * - **Repeatable**: `true`
@@ -253,14 +312,14 @@ export type PageDocument<Lang extends string = string> =
   prismic.PrismicDocumentWithUID<Simplify<PageDocumentData>, "page", Lang>;
 
 /**
- * Content for Settings documents
+ * Content for 设置 documents
  */
 interface SettingsDocumentData {
   /**
-   * Name field in *Settings*
+   * 名称 field in *设置*
    *
    * - **Field Type**: Title
-   * - **Placeholder**: Name of your blog (e.g. your name)
+   * - **Placeholder**: 您的博客名称（例如您的姓名）
    * - **API ID Path**: settings.name
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/field#rich-text-title
@@ -268,10 +327,10 @@ interface SettingsDocumentData {
   name: prismic.TitleField;
 
   /**
-   * Description field in *Settings*
+   * 描述 field in *设置*
    *
    * - **Field Type**: Rich Text
-   * - **Placeholder**: Short description of your blog
+   * - **Placeholder**: 您的博客简短描述
    * - **API ID Path**: settings.description
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/field#rich-text-title
@@ -279,7 +338,7 @@ interface SettingsDocumentData {
   description: prismic.RichTextField;
 
   /**
-   * Profile Picture field in *Settings*
+   * 个人资料图片 field in *设置*
    *
    * - **Field Type**: Image
    * - **Placeholder**: *None*
@@ -290,10 +349,10 @@ interface SettingsDocumentData {
   profilePicture: prismic.ImageField<never>;
 
   /**
-   * Newsletter Description field in *Settings*
+   * 新闻通讯描述 field in *设置*
    *
    * - **Field Type**: Rich Text
-   * - **Placeholder**: Text above the sign up form
+   * - **Placeholder**: 注册表单上方的文本
    * - **API ID Path**: settings.newsletterDescription
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/field#rich-text-title
@@ -301,10 +360,10 @@ interface SettingsDocumentData {
   newsletterDescription: prismic.RichTextField;
 
   /**
-   * Newsletter Disclaimer field in *Settings*
+   * 新闻通讯免责声明 field in *设置*
    *
    * - **Field Type**: Rich Text
-   * - **Placeholder**: Small text below sign up form
+   * - **Placeholder**: 注册表单下方的小字文本
    * - **API ID Path**: settings.newsletterDisclaimer
    * - **Tab**: Main
    * - **Documentation**: https://prismic.io/docs/field#rich-text-title
@@ -313,7 +372,7 @@ interface SettingsDocumentData {
 }
 
 /**
- * Settings document from Prismic
+ * 设置 document from Prismic
  *
  * - **API ID**: `settings`
  * - **Repeatable**: `false`
@@ -329,16 +388,17 @@ export type SettingsDocument<Lang extends string = string> =
   >;
 
 export type AllDocumentTypes =
+  | _123Document
   | ArticleDocument
   | NavigationDocument
   | PageDocument
   | SettingsDocument;
 
 /**
- * Default variation for ContactForm Slice
+ * 默认 variation for 联系表单 Slice
  *
  * - **API ID**: `default`
- * - **Description**: ContactForm
+ * - **Description**: 联系表单
  * - **Documentation**: https://prismic.io/docs/slice
  */
 export type ContactFormSliceDefault = prismic.SharedSliceVariation<
@@ -348,15 +408,15 @@ export type ContactFormSliceDefault = prismic.SharedSliceVariation<
 >;
 
 /**
- * Slice variation for *ContactForm*
+ * Slice variation for *联系表单*
  */
 type ContactFormSliceVariation = ContactFormSliceDefault;
 
 /**
- * ContactForm Shared Slice
+ * 联系表单 Shared Slice
  *
  * - **API ID**: `contact_form`
- * - **Description**: ContactForm
+ * - **Description**: 联系表单
  * - **Documentation**: https://prismic.io/docs/slice
  */
 export type ContactFormSlice = prismic.SharedSlice<
@@ -365,35 +425,35 @@ export type ContactFormSlice = prismic.SharedSlice<
 >;
 
 /**
- * Primary content in *Image → Primary*
+ * Primary content in *图片 → 默认 → Primary*
  */
 export interface ImageSliceDefaultPrimary {
   /**
-   * Image field in *Image → Primary*
+   * 图片 field in *图片 → 默认 → Primary*
    *
    * - **Field Type**: Image
    * - **Placeholder**: *None*
-   * - **API ID Path**: image.primary.image
+   * - **API ID Path**: image.default.primary.image
    * - **Documentation**: https://prismic.io/docs/field#image
    */
   image: prismic.ImageField<never>;
 
   /**
-   * Caption field in *Image → Primary*
+   * 说明文字 field in *图片 → 默认 → Primary*
    *
    * - **Field Type**: Rich Text
-   * - **Placeholder**: Optional - Caption under the image
-   * - **API ID Path**: image.primary.caption
+   * - **Placeholder**: 可选 - 图片下方的说明文字
+   * - **API ID Path**: image.default.primary.caption
    * - **Documentation**: https://prismic.io/docs/field#rich-text-title
    */
   caption: prismic.RichTextField;
 }
 
 /**
- * Default variation for Image Slice
+ * 默认 variation for 图片 Slice
  *
  * - **API ID**: `default`
- * - **Description**: Image
+ * - **Description**: 图片
  * - **Documentation**: https://prismic.io/docs/slice
  */
 export type ImageSliceDefault = prismic.SharedSliceVariation<
@@ -403,35 +463,35 @@ export type ImageSliceDefault = prismic.SharedSliceVariation<
 >;
 
 /**
- * Primary content in *Image → Primary*
+ * Primary content in *图片 → 宽版 → Primary*
  */
 export interface ImageSliceWidePrimary {
   /**
-   * Image field in *Image → Primary*
+   * 图片 field in *图片 → 宽版 → Primary*
    *
    * - **Field Type**: Image
    * - **Placeholder**: *None*
-   * - **API ID Path**: image.primary.image
+   * - **API ID Path**: image.wide.primary.image
    * - **Documentation**: https://prismic.io/docs/field#image
    */
   image: prismic.ImageField<never>;
 
   /**
-   * Caption field in *Image → Primary*
+   * 说明文字 field in *图片 → 宽版 → Primary*
    *
    * - **Field Type**: Rich Text
-   * - **Placeholder**: Optional - Caption under the image
-   * - **API ID Path**: image.primary.caption
+   * - **Placeholder**: 可选 - 图片下方的说明文字
+   * - **API ID Path**: image.wide.primary.caption
    * - **Documentation**: https://prismic.io/docs/field#rich-text-title
    */
   caption: prismic.RichTextField;
 }
 
 /**
- * Wide variation for Image Slice
+ * 宽版 variation for 图片 Slice
  *
  * - **API ID**: `wide`
- * - **Description**: Image
+ * - **Description**: 图片
  * - **Documentation**: https://prismic.io/docs/slice
  */
 export type ImageSliceWide = prismic.SharedSliceVariation<
@@ -441,49 +501,49 @@ export type ImageSliceWide = prismic.SharedSliceVariation<
 >;
 
 /**
- * Slice variation for *Image*
+ * Slice variation for *图片*
  */
 type ImageSliceVariation = ImageSliceDefault | ImageSliceWide;
 
 /**
- * Image Shared Slice
+ * 图片 Shared Slice
  *
  * - **API ID**: `image`
- * - **Description**: Image
+ * - **Description**: 图片
  * - **Documentation**: https://prismic.io/docs/slice
  */
 export type ImageSlice = prismic.SharedSlice<"image", ImageSliceVariation>;
 
 /**
- * Primary content in *Quote → Primary*
+ * Primary content in *引用 → 默认 → Primary*
  */
 export interface QuoteSliceDefaultPrimary {
   /**
-   * Quote field in *Quote → Primary*
+   * 引用 field in *引用 → 默认 → Primary*
    *
    * - **Field Type**: Title
-   * - **Placeholder**: Quote without quotation marks
-   * - **API ID Path**: quote.primary.quote
+   * - **Placeholder**: 不带引号的引用
+   * - **API ID Path**: quote.default.primary.quote
    * - **Documentation**: https://prismic.io/docs/field#rich-text-title
    */
   quote: prismic.TitleField;
 
   /**
-   * Source field in *Quote → Primary*
+   * 来源 field in *引用 → 默认 → Primary*
    *
    * - **Field Type**: Text
-   * - **Placeholder**: Source of the quote
-   * - **API ID Path**: quote.primary.source
+   * - **Placeholder**: 引用的来源
+   * - **API ID Path**: quote.default.primary.source
    * - **Documentation**: https://prismic.io/docs/field#key-text
    */
   source: prismic.KeyTextField;
 }
 
 /**
- * Default variation for Quote Slice
+ * 默认 variation for 引用 Slice
  *
  * - **API ID**: `default`
- * - **Description**: Quote
+ * - **Description**: 引用
  * - **Documentation**: https://prismic.io/docs/slice
  */
 export type QuoteSliceDefault = prismic.SharedSliceVariation<
@@ -493,39 +553,39 @@ export type QuoteSliceDefault = prismic.SharedSliceVariation<
 >;
 
 /**
- * Slice variation for *Quote*
+ * Slice variation for *引用*
  */
 type QuoteSliceVariation = QuoteSliceDefault;
 
 /**
- * Quote Shared Slice
+ * 引用 Shared Slice
  *
  * - **API ID**: `quote`
- * - **Description**: Quote
+ * - **Description**: 引用
  * - **Documentation**: https://prismic.io/docs/slice
  */
 export type QuoteSlice = prismic.SharedSlice<"quote", QuoteSliceVariation>;
 
 /**
- * Primary content in *Text → Primary*
+ * Primary content in *文本 → 默认 → Primary*
  */
 export interface TextSliceDefaultPrimary {
   /**
-   * Text field in *Text → Primary*
+   * 文本 field in *文本 → 默认 → Primary*
    *
    * - **Field Type**: Rich Text
-   * - **Placeholder**: Text with rich formatting
-   * - **API ID Path**: text.primary.text
+   * - **Placeholder**: 带富格式的文本
+   * - **API ID Path**: text.default.primary.text
    * - **Documentation**: https://prismic.io/docs/field#rich-text-title
    */
   text: prismic.RichTextField;
 }
 
 /**
- * Default variation for Text Slice
+ * 默认 variation for 文本 Slice
  *
  * - **API ID**: `default`
- * - **Description**: Text
+ * - **Description**: 文本
  * - **Documentation**: https://prismic.io/docs/slice
  */
 export type TextSliceDefault = prismic.SharedSliceVariation<
@@ -535,15 +595,15 @@ export type TextSliceDefault = prismic.SharedSliceVariation<
 >;
 
 /**
- * Slice variation for *Text*
+ * Slice variation for *文本*
  */
 type TextSliceVariation = TextSliceDefault;
 
 /**
- * Text Shared Slice
+ * 文本 Shared Slice
  *
  * - **API ID**: `text`
- * - **Description**: Text
+ * - **Description**: 文本
  * - **Documentation**: https://prismic.io/docs/slice
  */
 export type TextSlice = prismic.SharedSlice<"text", TextSliceVariation>;
@@ -556,14 +616,31 @@ declare module "@prismicio/client" {
     ): prismic.Client<AllDocumentTypes>;
   }
 
+  interface CreateWriteClient {
+    (
+      repositoryNameOrEndpoint: string,
+      options: prismic.WriteClientConfig,
+    ): prismic.WriteClient<AllDocumentTypes>;
+  }
+
+  interface CreateMigration {
+    (): prismic.Migration<AllDocumentTypes>;
+  }
+
   namespace Content {
     export type {
+      _123Document,
+      _123DocumentData,
+      _123DocumentDataSlicesSlice,
       ArticleDocument,
       ArticleDocumentData,
+      ArticleDocumentDataSlicesSlice,
       NavigationDocument,
       NavigationDocumentData,
+      NavigationDocumentDataLinksItem,
       PageDocument,
       PageDocumentData,
+      PageDocumentDataSlicesSlice,
       SettingsDocument,
       SettingsDocumentData,
       AllDocumentTypes,
@@ -571,13 +648,17 @@ declare module "@prismicio/client" {
       ContactFormSliceVariation,
       ContactFormSliceDefault,
       ImageSlice,
+      ImageSliceDefaultPrimary,
+      ImageSliceWidePrimary,
       ImageSliceVariation,
       ImageSliceDefault,
       ImageSliceWide,
       QuoteSlice,
+      QuoteSliceDefaultPrimary,
       QuoteSliceVariation,
       QuoteSliceDefault,
       TextSlice,
+      TextSliceDefaultPrimary,
       TextSliceVariation,
       TextSliceDefault,
     };

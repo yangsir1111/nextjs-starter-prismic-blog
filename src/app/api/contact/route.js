@@ -1,27 +1,25 @@
 export async function POST(request) {
-  // Get data submitted in request's form.
+  // 获取请求表单中提交的数据
   const form = await request.formData();
   const formData = Object.fromEntries(form.entries());
 
-  // Optional logging to see the responses in the command line where the
-  // Next.js app is running.
+  // 可选日志记录，用于在运行 Next.js 应用的命令行中查看响应
   console.log(formData);
 
-  // Guard clause checks for email and returns early if it is not found.
+  // 防护子句检查邮箱，如果未找到则提前返回
   if (!formData.name || !formData.email || !formData.message) {
-    // Sends a HTTP bad request error code.
+    // 发送 HTTP 错误请求状态码
     return new Response(
-      "One or more of the following not found: name, email, message",
+      "以下字段中有一个或多个未找到：姓名、邮箱、消息",
       {
         status: 400,
       },
     );
   }
-  // Here, you could send the message to a service like Supabase to read later.
+  // 在这里，您可以将消息发送到 Supabase 等服务以供稍后阅读
   //
-  // This is just an example, so we won't do anything except redirect back to
-  // the homepage.
-  return new Response("Homepage redirect", {
+  // 这只是一个示例，所以我们除了重定向回首页外不会做任何事情
+  return new Response("首页重定向", {
     status: 302,
     headers: { Location: "/" },
   });

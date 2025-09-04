@@ -21,7 +21,7 @@ const libre_baskerville = Libre_Baskerville({
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="en"
+      lang="zh-CN"
       className={`${inter.className} ${libre_baskerville.className}`}
     >
       <body className="overflow-x-hidden antialiased">
@@ -37,17 +37,16 @@ export default function RootLayout({ children }) {
               }}
             >
               <p>
-                <strong>👋 Welcome to your new website!</strong> To customize
-                the code and content of this site,{" "}
+                <strong>👋 欢迎来到您的新网站！</strong> 要自定义此网站的代码和内容，{" "}
                 <a
                   href="https://github.com/prismicio-community/nextjs-starter-prismic-blog/tree/master/docs"
                   target="_blank"
                   rel="noreferrer"
                   style={{ textDecoration: "underline" }}
                 >
-                  see the documentation
+                  查看文档
                 </a>
-                . Remove this bar in <code>app/layout.js</code>.
+                。在 <code>app/layout.js</code> 中移除此栏。
               </p>
             </div>
           )}

@@ -1,6 +1,6 @@
 {
   "id": "settings",
-  "label": "Settings",
+  "label": "设置",
   "format": "custom",
   "repeatable": false,
   "status": true,
@@ -9,8 +9,8 @@
       "name": {
         "type": "StructuredText",
         "config": {
-          "label": "Name",
-          "placeholder": "Name of your blog (e.g. your name)",
+          "label": "名称",
+          "placeholder": "您的博客名称（例如您的姓名）",
           "allowTargetBlank": false,
           "single": "heading1"
         }
@@ -18,8 +18,8 @@
       "description": {
         "type": "StructuredText",
         "config": {
-          "label": "Description",
-          "placeholder": "Short description of your blog",
+          "label": "描述",
+          "placeholder": "您的博客简短描述",
           "allowTargetBlank": false,
           "single": "paragraph"
         }
@@ -27,7 +27,7 @@
       "profilePicture": {
         "type": "Image",
         "config": {
-          "label": "Profile Picture",
+          "label": "个人资料图片",
           "constraint": { "width": 2000, "height": 2000 },
           "thumbnails": []
         }
@@ -35,8 +35,8 @@
       "newsletterDescription": {
         "type": "StructuredText",
         "config": {
-          "label": "Newsletter Description",
-          "placeholder": "Text above the sign up form",
+          "label": "新闻通讯描述",
+          "placeholder": "注册表单上方的文本",
           "allowTargetBlank": true,
           "multi": "heading1,paragraph,strong,em,hyperlink,list-item,o-list-item"
         }
@@ -44,8 +44,8 @@
       "newsletterDisclaimer": {
         "type": "StructuredText",
         "config": {
-          "label": "Newsletter Disclaimer",
-          "placeholder": "Small text below sign up form",
+          "label": "新闻通讯免责声明",
+          "placeholder": "注册表单下方的小字文本",
           "allowTargetBlank": true,
           "multi": "paragraph,em,strong,hyperlink"
         }

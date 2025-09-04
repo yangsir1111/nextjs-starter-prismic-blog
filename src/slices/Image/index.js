@@ -12,7 +12,7 @@ const Image = ({ slice }) => {
       <figure className="grid grid-cols-1 gap-4">
         {prismic.isFilled.image(image) && (
           <div className="bg-gray-100">
-            <PrismicNextImage field={image} sizes="100vw" className="w-full" />
+            <PrismicNextImage field={image} sizes="100vw" className="w-full" fallbackAlt="" />
           </div>
         )}
         {prismic.isFilled.richText(slice.primary.caption) && (

@@ -1,20 +1,20 @@
 {
   "id": "image",
   "type": "SharedSlice",
-  "name": "Image",
-  "description": "Image",
+  "name": "图片",
+  "description": "图片",
   "variations": [
     {
       "id": "default",
-      "name": "Default",
+      "name": "默认",
       "docURL": "...",
       "version": "sktwi1xtmkfgx8626",
-      "description": "Image",
+      "description": "图片",
       "primary": {
         "image": {
           "type": "Image",
           "config": {
-            "label": "Image",
+            "label": "图片",
             "constraint": {},
             "thumbnails": []
           }
@@ -22,8 +22,8 @@
         "caption": {
           "type": "StructuredText",
           "config": {
-            "label": "Caption",
-            "placeholder": "Optional - Caption under the image",
+                      "label": "说明文字",
+          "placeholder": "可选 - 图片下方的说明文字",
             "allowTargetBlank": true,
             "single": "paragraph,em,strong"
           }
@@ -34,15 +34,15 @@
     },
     {
       "id": "wide",
-      "name": "Wide",
+      "name": "宽版",
       "docURL": "...",
       "version": "sktwi1xtmkfgx8626",
-      "description": "Image",
+      "description": "图片",
       "primary": {
         "image": {
           "type": "Image",
           "config": {
-            "label": "Image",
+            "label": "图片",
             "constraint": {},
             "thumbnails": []
           }
@@ -50,8 +50,8 @@
         "caption": {
           "type": "StructuredText",
           "config": {
-            "label": "Caption",
-            "placeholder": "Optional - Caption under the image",
+                      "label": "说明文字",
+          "placeholder": "可选 - 图片下方的说明文字",
             "allowTargetBlank": true,
             "single": "paragraph,em,strong"
           }

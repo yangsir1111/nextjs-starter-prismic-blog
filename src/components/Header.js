@@ -19,6 +19,7 @@ const Profile = ({ name, description, profilePicture }) => {
                 fill={true}
                 sizes="100vw"
                 className="object-cover"
+                fallbackAlt=""
               />
             )}
           </div>

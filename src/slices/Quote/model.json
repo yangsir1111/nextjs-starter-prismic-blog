@@ -1,21 +1,21 @@
 {
   "id": "quote",
   "type": "SharedSlice",
-  "name": "Quote",
-  "description": "Quote",
+  "name": "引用",
+  "description": "引用",
   "variations": [
     {
       "id": "default",
-      "name": "Default",
+      "name": "默认",
       "docURL": "...",
       "version": "sktwi1xtmkfgx8626",
-      "description": "Quote",
+      "description": "引用",
       "primary": {
         "quote": {
           "type": "StructuredText",
           "config": {
-            "label": "Quote",
-            "placeholder": "Quote without quotation marks",
+            "label": "引用",
+            "placeholder": "不带引号的引用",
             "allowTargetBlank": true,
             "single": "heading2"
           }
@@ -23,8 +23,8 @@
         "source": {
           "type": "Text",
           "config": {
-            "label": "Source",
-            "placeholder": "Source of the quote"
+                      "label": "来源",
+          "placeholder": "引用的来源"
           }
         }
       },

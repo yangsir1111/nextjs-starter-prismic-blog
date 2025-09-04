@@ -1,6 +1,6 @@
 {
   "id": "navigation",
-  "label": "Navigation",
+  "label": "导航",
   "format": "custom",
   "repeatable": false,
   "status": true,
@@ -9,8 +9,8 @@
       "homepageLabel": {
         "type": "StructuredText",
         "config": {
-          "label": "Homepage Label",
-          "placeholder": "Label for the homepage link",
+          "label": "首页标签",
+          "placeholder": "首页链接的标签",
           "allowTargetBlank": false,
           "single": "heading3"
         }
@@ -18,13 +18,13 @@
       "links": {
         "type": "Group",
         "config": {
-          "label": "Links",
+          "label": "链接",
           "fields": {
             "label": {
               "type": "StructuredText",
               "config": {
-                "label": "Label",
-                "placeholder": "Optional - Label for the link",
+                "label": "标签",
+                "placeholder": "可选 - 链接的标签",
                 "allowTargetBlank": false,
                 "single": "heading3"
               }
@@ -32,8 +32,8 @@
             "link": {
               "type": "Link",
               "config": {
-                "label": "Link",
-                "placeholder": "Link for navigation item",
+                "label": "链接",
+                "placeholder": "导航项的链接",
                 "select": null
               }
             }

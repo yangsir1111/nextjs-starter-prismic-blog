@@ -35,7 +35,7 @@ function SignUpForm({ settings }) {
         <div className="grid grid-cols-1 gap-2">
           <div className="relative">
             <label>
-              <span className="sr-only">Email address</span>
+              <span className="sr-only">邮箱地址</span>
               <input
                 name="email"
                 type="email"
@@ -48,7 +48,7 @@ function SignUpForm({ settings }) {
               type="submit"
               className="absolute bottom-0 right-0 top-0 flex items-center justify-center px-3 text-2xl text-slate-400"
             >
-              <span className="sr-only">Submit</span>
+              <span className="sr-only">提交</span>
               <span aria-hidden={true}>&rarr;</span>
             </button>
           </div>
@@ -70,10 +70,11 @@ export function Footer({ withSignUpForm = true, settings }) {
         <HorizontalDivider />
         {withSignUpForm && <SignUpForm settings={settings} />}
         <div className="mx-auto w-full max-w-3xl text-center text-xs font-semibold tracking-tight text-slate-500">
-          Proudly published using{" "}
+          自豪地使用{" "}
           <Link href="https://prismic.io" className="text-slate-700">
             Prismic
           </Link>
+          {" "}发布
         </div>
       </div>
     </Bounded>

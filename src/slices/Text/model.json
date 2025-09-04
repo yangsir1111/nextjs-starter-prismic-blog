@@ -1,21 +1,21 @@
 {
   "id": "text",
   "type": "SharedSlice",
-  "name": "Text",
-  "description": "Text",
+  "name": "文本",
+  "description": "文本",
   "variations": [
     {
       "id": "default",
-      "name": "Default",
+      "name": "默认",
       "docURL": "...",
       "version": "sktwi1xtmkfgx8626",
-      "description": "Text",
+      "description": "文本",
       "primary": {
         "text": {
           "type": "StructuredText",
           "config": {
-            "label": "Text",
-            "placeholder": "Text with rich formatting",
+            "label": "文本",
+            "placeholder": "带富格式的文本",
             "allowTargetBlank": true,
             "multi": "paragraph,preformatted,heading1,heading2,heading3,strong,em,hyperlink,image,embed,list-item,o-list-item,rtl"
           }

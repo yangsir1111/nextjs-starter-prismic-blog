@@ -10,7 +10,7 @@ import { Bounded } from "@/components/Bounded";
 import { Heading } from "@/components/Heading";
 import { HorizontalDivider } from "@/components/HorizontalDivider";
 
-const dateFormatter = new Intl.DateTimeFormat("en-US", {
+const dateFormatter = new Intl.DateTimeFormat("zh-CN", {
   month: "short",
   day: "numeric",
   year: "numeric",
@@ -87,7 +87,7 @@ export default async function Page({ params }) {
     >
       <Bounded>
         <Link href="/" className="font-semibold tracking-tight text-slate-400">
-          &larr; Back to articles
+          &larr; 返回文章列表
         </Link>
       </Bounded>
       <article>
@@ -107,7 +107,7 @@ export default async function Page({ params }) {
             <HorizontalDivider />
             <div className="w-full">
               <Heading size="2xl" className="mb-10">
-                Latest articles
+                最新文章
               </Heading>
               <ul className="grid grid-cols-1 gap-12">
                 {latestArticles.map((article) => (

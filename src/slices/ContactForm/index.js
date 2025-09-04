@@ -50,23 +50,23 @@ const ContactForm = () => {
         method="post"
         className="grid grid-cols-1 gap-6"
       >
-        <InputField label="Name" name="name" placeholder="Jane Doe" />
+        <InputField label="姓名" name="name" placeholder="张三" />
         <InputField
-          label="Email Address"
+          label="邮箱地址"
           name="email"
           type="email"
-          placeholder="jane.doe@example.com"
+          placeholder="zhangsan@example.com"
         />
         <TextareaField
-          label="Message"
+          label="消息"
           name="message"
-          placeholder="Write your message here…"
+          placeholder="请在此输入您的消息…"
         />
         <button
           type="submit"
           className="ml-auto inline-flex items-center gap-2"
         >
-          Send message{" "}
+          发送消息{" "}
           <span aria-hidden={true} className="text-xl">
             &rarr;
           </span>

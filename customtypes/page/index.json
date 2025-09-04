@@ -1,6 +1,6 @@
 {
   "id": "page",
-  "label": "Page",
+  "label": "页面",
   "format": "page",
   "repeatable": true,
   "status": true,
@@ -8,20 +8,20 @@
     "Main": {
       "uid": {
         "type": "UID",
-        "config": { "label": "UID", "placeholder": "URL slug for the page" }
+        "config": { "label": "UID", "placeholder": "页面的 URL 别名" }
       },
       "title": {
         "type": "StructuredText",
         "config": {
-          "label": "Title",
-          "placeholder": "Title for the page",
+          "label": "标题",
+          "placeholder": "页面标题",
           "allowTargetBlank": false,
           "single": "heading1"
         }
       },
       "slices": {
         "type": "Slices",
-        "fieldset": "Slice Zone",
+        "fieldset": "切片区域",
         "config": {
           "choices": {
             "image": { "type": "SharedSlice" },
@@ -32,25 +32,25 @@
         }
       }
     },
-    "SEO & Metadata": {
+    "SEO 和元数据": {
       "meta_title": {
         "type": "Text",
         "config": {
-          "label": "Meta Title",
-          "placeholder": "A title of the page used for social media and search engines"
+          "label": "元标题",
+          "placeholder": "用于社交媒体和搜索引擎的页面标题"
         }
       },
       "meta_description": {
         "type": "Text",
         "config": {
-          "label": "Meta Description",
-          "placeholder": "A brief summary of the page"
+          "label": "元描述",
+          "placeholder": "页面的简要摘要"
         }
       },
       "meta_image": {
         "type": "Image",
         "config": {
-          "label": "Meta Image",
+          "label": "元图片",
           "constraint": { "width": 2400, "height": 1260 },
           "thumbnails": []
         }

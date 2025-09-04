@@ -1,17 +1,16 @@
-import * as prismic from "@prismicio/client";
-
-import { Bounded } from "@/components/Bounded";
-import { PrismicRichText } from "@/components/PrismicRichText";
-
+/**
+ * @typedef {import("@prismicio/client").Content.TextSlice} TextSlice
+ * @typedef {import("@prismicio/react").SliceComponentProps<TextSlice>} TextProps
+ * @param {TextProps}
+ */
 const Text = ({ slice }) => {
   return (
-    <Bounded as="section">
-      {prismic.isFilled.richText(slice.primary.text) && (
-        <div className="font-serif leading-relaxed md:text-xl md:leading-relaxed">
-          <PrismicRichText field={slice.primary.text} />
-        </div>
-      )}
-    </Bounded>
+    <section
+      data-slice-type={slice.slice_type}
+      data-slice-variation={slice.variation}
+    >
+      Placeholder component for text (variation: {slice.variation}) Slices
+    </section>
   );
 };
 
